@@ -12,3 +12,27 @@ Build Tool 로는 Maven 3.2+ 또는 Gradle 4.x 가 필요하다.
 > Servlet 3.1+ 호환 가능한 컨테이너를 스프링부트 애플리케이션에 배포할 수 있다. 
 
 ### Gradle Installation 
+Spring Boot 는 gradle 4와 호환이 가능하고 Gradle 을 설치 또는 Gradle Wrapper 를 통해 가능하다. 
+아래 build.gradle file 을 참고한다. 
+
+```gradle
+plugins {
+        id 'org.springframework.boot' version '2.0.5.RELEASE'
+        id 'java'
+}
+
+jar {
+        baseName = 'myproject'
+        version =  '0.0.1-SNAPSHOT'
+}
+
+
+repositories {
+        jcenter()
+}
+
+dependencies {
+        compile("org.springframework.boot:spring-boot-starter-web")
+        testCompile("org.springframework.boot:spring-boot-starter-test")
+}
+```

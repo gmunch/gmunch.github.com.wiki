@@ -37,3 +37,33 @@ dependencies {
 }
 ```
 
+### first your spring project ( gradle 버전으로 추가할 것. )
+
+```java
+import org.springframework.boot.*;
+import org.springframework.boot.autoconfigure.*; 
+import org.springframework.web.bind.annotation.*;
+@RestController 
+@EnableAutoConfiguration 
+public class Example {
+        @RequestMapping("/")
+        String home() {
+            return "Hello World!";
+        }
+        public static void main(String[] args) throws Exception { 
+            SpringApplication.run(Example.class, args);
+        } 
+}
+```
+> Maven 은 컴파일 디펄트 폴더로 src/main/java 를 사용하기 때문에 위 코드는 src/main/java/Example.java 에 위치하면 된다. 
+
+- @RestController / @RequestMapping
+    - 클래스 어노테이션으로 @RestCotroller 를 추가하였는데, 가독성과 스프링에게 해당 클래스가 RestController 라는 힌트를 제공한다. ( 웹에서는 @Controller 를 사용한다 )
+    - @RequestMapping("/") 은 라우팅 어노태이션으로 HTTP 리퀘스트의 경로와 메소드를 매핑한다. 
+> @RestController 는 request 요청자에게 결과 스트링을 직접 돌려주는 것을 지시한다. 
+
+- @EnableAutoConfiguration 은 사용자가 추가한 jar 디펜던시를 기반으로 스프링의 구성을 할수 있도록 지시한다. 
+> 스타터들을 위해 AutoConfiguration 은 설계되었다. 
+
+- main method
+    - 

@@ -66,4 +66,6 @@ public class Example {
 > 스타터들을 위해 AutoConfiguration 은 설계되었다. 
 
 - main method
-    - 
+    - main() 메소드는 자바의 엔트리 포인트를 따르는 표준 메소드로서 스프링부트의 SpringApplication 클래스에 run 메소드를 호출하여 시작한다. 
+    - 주요 스프링 컴포넌트인 SpringApplication 에게 알리기 위하여 run 메소드에 Example.claa 를 아규먼트로 넘겨야 한다. 
+

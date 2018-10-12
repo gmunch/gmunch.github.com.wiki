@@ -18,3 +18,36 @@
 
 > [Kluent](https://markusamshove.github.io/Kluent/)는 Fluent Assertion 을 위한 코틀린 라이브러리다. 
 
+### 유닛 테스트
+```kotlin
+class GetUserDetailsTest {
+
+  private val USER_ID = 123
+
+  private lateinit var getUserDetails: GetUserDetails
+
+  private val userRepository: UserRepository = mock()
+  private val threadExecutor: ThreadExecutor = mock()
+  private val postExecutionThread: PostExecutionThread = mock()
+
+  @Before
+  fun setUp() {
+    getUserDetails = GetUserDetails(userRepository, threadExecutor, postExecutionThread)
+  }
+
+  @Test
+  fun shouldGetUserDetails() {
+    getUserDetails.buildUseCaseObservable(GetUserDetails.Params.forUser(USER_ID));
+
+    verify(userRepository).user(USER_ID)
+    verifyNoMoreInteractions(userRepository)
+    verifyZeroInteractions(postExecutionThread)
+    verifyZeroInteractions(threadExecutor)
+  }
+}
+```
+
+
+
+### 참고자료
+https://fernandocejas.com/2017/02/03/android-testing-with-kotlin/
